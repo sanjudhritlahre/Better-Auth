@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from 'next/link';
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Logout from "./components/logout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,7 +30,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-
+        <nav className="flex justify-center gap-6 mt-4">
+          <Link href="/">Home</Link>
+          <Link href="/dashboard">Dashboard</Link>
+          <Link href="/auth/signin">Sign In</Link>
+          <Link href="/auth/signup">Sign Up</Link>
+          <Logout/>
+        </nav>
         {children}
       </body>
     </html>
